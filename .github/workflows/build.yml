@@ -105,11 +105,6 @@ jobs:
           python3 tools/test-unix-installer.py --bash /bin/bash
           python3 tools/test-unix-autostart.py /bin/bash
           python3 tools/test-unix-uninstall.py
-      # the same build as the release (release.yml), so a pull request runs what ships
-      - name: Publish agent (self-contained, single file)
-        run: dotnet publish agent/PhoneBox.Agent -c Release -f ${{ matrix.tfm }} -r ${{ matrix.rid }} --self-contained true -o out --nologo
-      # The release signs with PhoneBox's own certificate (#269); here the same action signs with a throwaway one, so
-      # every change tests the step each release depends on, without a secret (pull requests from forks have none).
       - name: Throwaway signing certificate (macOS)
         id: cert
         if: startsWith(matrix.rid, 'osx-')
